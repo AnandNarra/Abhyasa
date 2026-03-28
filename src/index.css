@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-poppins: "Poppins", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --color-primary: #0B1727;
+  --color-secondary: #FF0000;
+  --color-accent: #1A365D;
+  --color-background: #F9FAFB;
+  
+  /* Brand Override for hardcoded blue/red utility classes */
+  --color-blue-50: #f8fafc;
+  --color-blue-100: #f1f5f9;
+  --color-blue-200: #e2e8f0;
+  --color-blue-300: #cbd5e1;
+  --color-blue-400: #94a3b8;
+  --color-blue-500: #64748b;
+  --color-blue-600: #475569;
+  --color-blue-700: #1A365D;
+  --color-blue-800: #0f1c3f;
+  --color-blue-900: #0B1727;
+
+  --color-red-500: #ff3333;
+  --color-red-600: #FF0000;
+  --color-red-700: #cc0000;
+
+  --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --shadow-premium: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+}
+
+:root {
+  --primary: #0B1727;
+  --secondary: #FF0000;
+  --accent: #1A365D;
+  --bg-light: #F9FAFB;
+}
+
+html {
+  font-size: 14px; /* Scales down all Tailwind rem values (text sizes) across the entire site globally */
+}
+
+body {
+  @apply font-poppins bg-white text-gray-800 antialiased overflow-x-hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-inter font-bold tracking-tight;
+}
+
+.gradient-hero {
+  background: linear-gradient(135deg, #0B1727 0%, #1A365D 100%);
+}
+
+.btn-primary {
+  @apply bg-primary hover:bg-[#1A365D] text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 inline-block;
+}
+
+.btn-secondary {
+  @apply bg-secondary hover:bg-[#CC0000] text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 inline-block;
+}
+
+.btn-outline {
+  @apply border-2 border-white text-white hover:bg-white hover:text-primary font-semibold py-2.5 px-6 rounded-full transition-all duration-300 transform hover:-translate-y-1 inline-block;
+}
+
+.card {
+  @apply bg-white rounded-3xl p-8 shadow-soft border border-gray-100 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2;
+}
+
+/* Glass effect utility */
+.glass {
+  @apply bg-white/70 backdrop-blur-lg border border-white/30;
+}
+
+/* Scroll Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Navbar styles */
+.navbar-sticky {
+  /* Expand .glass here directly to avoid unknown utility error during @apply */
+  @apply bg-white/70 backdrop-blur-lg border border-white/30 shadow-premium;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-[#0B1727] rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-[#1A365D];
+}
